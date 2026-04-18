@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lubrific | Troca de Óleo — Rio Grande, RS</title>
+<meta name="description" content="Especialistas em troca de óleo e filtros automotivos em Rio Grande - RS. Duas unidades, atendimento rápido e qualidade garantida. Agende pelo WhatsApp!">
+<meta property="og:title" content="Lubrific | Troca de Óleo — Rio Grande RS">
+<meta property="og:description" content="Troca de óleo, filtros e muito mais. 16 anos de experiência. Duas unidades em Rio Grande - RS.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="keywords" content="troca de óleo Rio Grande RS, lubrificantes Rio Grande, filtros automotivos, Lubrific">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --fire: #f97316;
+  --fire-bright: #fb923c;
+  --fire-hot: #fbbf24;
+  --fire-deep: #c2410c;
+  --black: #0a0a0a;
+  --dark: #111111;
+  --surface: #1a1a1a;
+  --surface2: #222222;
+  --muted: rgba(255,255,255,0.45);
+  --font-display: 'Barlow Condensed', sans-serif;
+  --font-body: 'Barlow', sans-serif;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: #fff;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CURSOR ── */
+#cur, #cur-ring {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%,-50%);
+  transition: width .12s, height .12s;
+}
+#cur { width:10px; height:10px; background: var(--fire); }
+#cur-ring {
+  width:32px; height:32px;
+  border: 1.5px solid rgba(249,115,22,.5);
+  background: transparent;
+  transition: all .07s ease;
+}
+
+/* ── LOADER ── */
+#loader {
+  position: fixed; inset: 0; z-index: 10000;
+  background: var(--black);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 24px;
+  transition: opacity .7s, visibility .7s;
+}
+#loader.hide { opacity:0; visibility:hidden; }
+.loader-brand {
+  font-family: var(--font-display);
+  font-size: 64px; font-weight: 900;
+  letter-spacing: 6px;
+  color: #fff;
+}
+.loader-brand span { color: var(--fire); }
+.loader-tagline {
+  font-size: 13px; letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.loader-track {
+  width: 220px; height: 2px;
+  background: rgba(255,255,255,.08);
+  border-radius: 2px; overflow: hidden;
+}
+.loader-fill {
+  height: 100%; width: 0;
+  background: linear-gradient(90deg, var(--fire-deep), var(--fire), var(--fire-hot));
+  animation: lfill 2s ease forwards;
+}
+@keyframes lfill { to { width: 100%; } }
+
+/* ── NOISE TEXTURE ── */
+body::before {
+  content: "";
+  position: fixed; inset: 0; z-index: -1;
+  opacity: .025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px;
+  pointer-events: none;
+}
+
+/* ── HEADER ── */
+header {
+  position: fixed; width: 100%;
+  padding: 0 5%;
+  height: 68px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(10,10,10,.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(249,115,22,.12);
+  z-index: 1000;
+  transition: height .3s;
+}
+header.scrolled { height: 56px; }
+
+.logo {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none;
+}
+.logo-icon {
+  width: 36px; height: 36px;
+  background: var(--fire);
+  clip-path: polygon(50% 0%, 80% 30%, 100% 60%, 70% 80%, 50% 100%, 30% 80%, 0% 60%, 20% 30%);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  animation: flame-pulse 2s ease-in-out infinite;
+}
+@keyframes flame-pulse {
+  0%,100% { transform: scaleY(1); filter: brightness(1); }
+  50% { transform: scaleY(1.06); filter: brightness(1.2); }
+}
+.logo-text-wrap {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: 3px;
+  color: #fff;
+  text-transform: uppercase;
+}
+.logo-text-wrap span { color: var(--fire); }
+
+nav { display: flex; gap: 0; }
+nav a {
+  padding: 0 18px;
+  height: 68px;
+  display: flex; align-items: center;
+  text-decoration: none;
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  transition: .25s;
+}
+nav a:hover { color: #fff; border-bottom-color: var(--fire); }
+
+.header-cta {
+  padding: 10px 22px;
+  background: var(--fire);
+  color: var(--black);
+  font-family: var(--font-display);
+  font-size: 14px; font-weight: 800;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 3px;
+  transition: .25s;
+}
+.header-cta:hover { background: var(--fire-hot); }
+
+.menu-toggle { display: none; font-size: 24px; cursor: pointer; color: #fff; }
+
+.mobile-menu {
+  position: fixed; top: 0; right: -100%;
+  width: 80%; max-width: 320px; height: 100%;
+  background: var(--dark);
+  border-left: 1px solid rgba(249,115,22,.15);
+  padding: 80px 40px;
+  display: flex; flex-direction: column; gap: 8px;
+  z-index: 2000;
+  transition: .4s cubic-bezier(.22,1,.36,1);
+}
+.mobile-menu.open { right: 0; }
+.mobile-menu a {
+  font-family: var(--font-display);
+  font-size: 32px; font-weight: 800;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,.6);
+  text-decoration: none;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+  transition: .2s;
+}
+.mobile-menu a:hover { color: var(--fire); }
+.mob-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.6);
+  z-index: 1999; opacity: 0; pointer-events: none; transition: .4s;
+}
+.mob-overlay.open { opacity: 1; pointer-events: all; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 100px 5% 60px;
+  position: relative;
+  overflow: hidden;
+  gap: 40px;
+}
+
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse at 60% 50%, rgba(249,115,22,.12) 0%, transparent 60%),
+    radial-gradient(ellipse at 10% 80%, rgba(194,65,12,.08) 0%, transparent 50%);
+}
+
+/* diagonal slash */
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0; right: 0;
+  width: 45%; height: 100%;
+  background: var(--surface);
+  clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%);
+  z-index: 0;
+}
+
+.hero-content { position: relative; z-index: 2; }
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--fire);
+  margin-bottom: 20px;
+}
+.hero-eyebrow::before {
+  content: "";
+  width: 28px; height: 2px;
+  background: var(--fire);
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 8vw, 110px);
+  font-weight: 900;
+  line-height: .92;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--fire);
+  display: block;
+}
+.hero h1 .outline {
+  -webkit-text-stroke: 2px rgba(255,255,255,.15);
+  color: transparent;
+}
+
+.hero-sub {
+  font-size: 16px; line-height: 1.7;
+  color: var(--muted);
+  max-width: 400px;
+  margin-bottom: 36px;
+}
+
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.btn-fire {
+  padding: 16px 32px;
+  background: var(--fire);
+  color: var(--black);
+  font-family: var(--font-display);
+  font-size: 16px; font-weight: 800;
+  letter-spacing: 1px; text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 3px;
+  transition: .25s;
+  display: inline-flex; align-items: center; gap: 8px;
+  border: none; cursor: pointer;
+}
+.btn-fire:hover { background: var(--fire-hot); transform: translateY(-2px); }
+
+.btn-ghost {
+  padding: 16px 32px;
+  background: transparent;
+  color: rgba(255,255,255,.7);
+  font-family: var(--font-display);
+  font-size: 16px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 3px;
+  border: 1.5px solid rgba(255,255,255,.15);
+  transition: .25s;
+}
+.btn-ghost:hover { border-color: var(--fire); color: var(--fire); }
+
+.hero-badges {
+  display: flex; gap: 32px; margin-top: 52px; flex-wrap: wrap;
+}
+.badge-item { border-left: 3px solid var(--fire); padding-left: 14px; }
+.badge-num {
+  font-family: var(--font-display);
+  font-size: 42px; font-weight: 900;
+  color: #fff; line-height: 1;
+}
+.badge-num span { color: var(--fire); }
+.badge-label {
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--muted); margin-top: 4px;
+}
+
+/* hero visual side */
+.hero-visual {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+}
+.engine-graphic {
+  width: 100%; max-width: 480px;
+  aspect-ratio: 1;
+  position: relative;
+}
+.engine-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(249,115,22,.15);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  animation: spin-slow linear infinite;
+}
+.ec1 { width: 380px; height: 380px; animation-duration: 40s; }
+.ec2 { width: 280px; height: 280px; border-style: dashed; animation-duration: 25s; animation-direction: reverse; }
+.ec3 { width: 180px; height: 180px; animation-duration: 15s; border-color: rgba(249,115,22,.3); }
+@keyframes spin-slow { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+.engine-center {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 110px; height: 110px;
+  background: var(--fire);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 13px; font-weight: 800;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--black);
+  text-align: center; line-height: 1.2;
+  box-shadow: 0 0 60px rgba(249,115,22,.4), 0 0 120px rgba(249,115,22,.15);
+  animation: flame-pulse 2s ease-in-out infinite;
+}
+
+.orbit-dot {
+  position: absolute;
+  width: 8px; height: 8px;
+  background: var(--fire);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--fire);
+}
+
+/* ── TICKER BAND ── */
+.ticker {
+  background: var(--fire);
+  padding: 14px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ticker-inner {
+  display: inline-block;
+  animation: ticker 20s linear infinite;
+}
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ticker span {
+  font-family: var(--font-display);
+  font-size: 15px; font-weight: 800;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--black);
+  margin: 0 28px;
+}
+.ticker-sep { opacity: .4; }
+
+/* ── SECTIONS ── */
+.section { padding: 100px 5%; }
+.section-eyebrow {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--fire); margin-bottom: 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-eyebrow::before {
+  content: ""; width: 24px; height: 2px; background: var(--fire);
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5vw, 72px);
+  font-weight: 900; text-transform: uppercase;
+  line-height: .95; letter-spacing: 1px;
+  margin-bottom: 60px;
+}
+.section-title em { font-style: normal; color: var(--fire); }
+
+/* ── SERVICES ── */
+.services-bg { background: var(--surface); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+@media(max-width:900px) { .services-grid { grid-template-columns: 1fr 1fr; } }
+@media(max-width:560px) { .services-grid { grid-template-columns: 1fr; } }
+
+.svc-card {
+  background: var(--dark);
+  padding: 36px 28px;
+  position: relative;
+  overflow: hidden;
+  transition: .35s;
+  cursor: default;
+}
+.svc-card::before {
+  content: "";
+  position: absolute; bottom: 0; left: 0;
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--fire-deep), var(--fire));
+  transform: scaleX(0); transform-origin: left;
+  transition: .35s;
+}
+.svc-card:hover { background: rgba(249,115,22,.05); transform: translateY(-4px); }
+.svc-card:hover::before { transform: scaleX(1); }
+.svc-card:hover .svc-num { color: var(--fire); }
+
+.svc-num {
+  font-family: var(--font-display);
+  font-size: 48px; font-weight: 900;
+  color: rgba(255,255,255,.05);
+  line-height: 1;
+  margin-bottom: 16px;
+  transition: .35s;
+}
+.svc-icon {
+  width: 48px; height: 48px;
+  margin-bottom: 16px;
+}
+.svc-card h3 {
+  font-family: var(--font-display);
+  font-size: 22px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+.svc-card p { font-size: 14px; line-height: 1.6; color: var(--muted); }
+.svc-tag {
+  display: inline-block;
+  margin-top: 18px;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--fire);
+  border: 1px solid rgba(249,115,22,.3);
+  padding: 4px 10px; border-radius: 2px;
+}
+
+/* ── WHY US ── */
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+@media(max-width:768px) { .why-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+.why-list { display: flex; flex-direction: column; gap: 0; }
+.why-item {
+  display: flex; gap: 20px;
+  padding: 24px 0;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  transition: .25s;
+}
+.why-item:hover .why-icon-wrap { background: var(--fire); }
+.why-item:hover .why-icon-wrap svg { color: var(--black); }
+.why-icon-wrap {
+  width: 46px; height: 46px; flex-shrink: 0;
+  border: 1px solid rgba(249,115,22,.3);
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  transition: .3s;
+}
+.why-icon-wrap svg { width: 22px; height: 22px; color: var(--fire); transition: .3s; }
+.why-item h4 {
+  font-family: var(--font-display);
+  font-size: 18px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.why-item p { font-size: 14px; line-height: 1.6; color: var(--muted); }
+
+.why-visual {
+  position: relative;
+  background: var(--surface);
+  border-radius: 4px;
+  padding: 40px;
+  overflow: hidden;
+}
+.why-visual::before {
+  content: "";
+  position: absolute; top: 0; left: 0;
+  width: 4px; height: 100%;
+  background: linear-gradient(to bottom, var(--fire), var(--fire-deep));
+}
+.stat-big {
+  font-family: var(--font-display);
+  font-size: 96px; font-weight: 900;
+  color: var(--fire);
+  line-height: 1;
+}
+.stat-big span { font-size: 48px; }
+.stat-desc {
+  font-size: 15px; color: var(--muted);
+  line-height: 1.6; margin-top: 10px;
+  max-width: 260px;
+}
+.why-divider { margin: 30px 0; height: 1px; background: rgba(255,255,255,.06); }
+
+/* ── UNITS ── */
+.units-bg { background: var(--surface); }
+
+.units-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+@media(max-width:700px) { .units-grid { grid-template-columns: 1fr; } }
+
+.unit-card {
+  background: var(--dark);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  transition: .35s;
+  border: 1px solid rgba(255,255,255,.05);
+}
+.unit-card:hover { border-color: rgba(249,115,22,.3); transform: translateY(-4px); }
+
+.unit-head {
+  background: var(--fire);
+  padding: 20px 28px;
+  display: flex; align-items: center; gap: 14px;
+}
+.unit-badge {
+  width: 36px; height: 36px;
+  background: rgba(0,0,0,.25);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 18px; font-weight: 900;
+  color: #fff;
+}
+.unit-head h3 {
+  font-family: var(--font-display);
+  font-size: 20px; font-weight: 900;
+  letter-spacing: 1px; text-transform: uppercase;
+  color: var(--black);
+}
+.unit-head p { font-size: 12px; color: rgba(0,0,0,.6); }
+
+.unit-body { padding: 28px; }
+.unit-info-row {
+  display: flex; align-items: flex-start; gap: 12px;
+  margin-bottom: 16px;
+}
+.unit-info-row svg { width: 18px; height: 18px; color: var(--fire); flex-shrink: 0; margin-top: 2px; }
+.unit-info-row p { font-size: 14px; line-height: 1.5; color: rgba(255,255,255,.75); }
+.unit-info-row strong { color: #fff; display: block; margin-bottom: 2px; }
+
+.unit-actions { padding: 0 28px 28px; display: flex; gap: 10px; flex-wrap: wrap; }
+.unit-btn {
+  flex: 1; min-width: 120px;
+  padding: 12px;
+  text-align: center;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 13px; font-weight: 800;
+  letter-spacing: 1px; text-transform: uppercase;
+  border-radius: 3px;
+  transition: .25s;
+}
+.unit-btn.primary {
+  background: var(--fire); color: var(--black);
+}
+.unit-btn.primary:hover { background: var(--fire-hot); }
+.unit-btn.secondary {
+  background: rgba(255,255,255,.06);
+  color: rgba(255,255,255,.7);
+  border: 1px solid rgba(255,255,255,.1);
+}
+.unit-btn.secondary:hover { border-color: var(--fire); color: var(--fire); }
+
+/* ── INFORMATIZED ── */
+.info-section {
+  background: var(--black);
+  padding: 100px 5%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+@media(max-width:768px) { .info-section { grid-template-columns: 1fr; gap: 40px; } }
+
+.info-visual {
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 36px;
+  border: 1px solid rgba(249,115,22,.1);
+}
+.info-screen-header {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot.red { background: #ff5f57; }
+.dot.yellow { background: #ffbd2e; }
+.dot.green { background: #28c840; }
+.info-screen-title { font-size: 12px; color: var(--muted); margin-left: 8px; }
+
+.info-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,.04);
+  font-size: 13px;
+}
+.info-row:last-child { border-bottom: none; }
+.info-row-label { color: var(--muted); }
+.info-row-val { font-weight: 600; color: #fff; }
+.info-row-val.ok { color: #4ade80; }
+.info-row-val.fire { color: var(--fire); }
+
+.info-progress { margin-top: 20px; }
+.info-prog-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; }
+.info-prog-track { height: 6px; background: rgba(255,255,255,.08); border-radius: 6px; overflow: hidden; margin-bottom: 12px; }
+.info-prog-fill { height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--fire-deep), var(--fire)); }
+
+/* ── TESTIMONIALS ── */
+.testimonials-bg { background: var(--surface); }
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+}
+@media(max-width:900px) { .reviews-grid { grid-template-columns: 1fr 1fr; } }
+@media(max-width:560px) { .reviews-grid { grid-template-columns: 1fr; } }
+
+.review {
+  background: var(--dark);
+  padding: 28px;
+  border-radius: 4px;
+  border: 1px solid rgba(255,255,255,.05);
+  position: relative;
+  transition: .3s;
+}
+.review:hover { border-color: rgba(249,115,22,.25); transform: translateY(-4px); }
+.review-quote {
+  font-family: var(--font-display);
+  font-size: 64px; font-weight: 900;
+  color: rgba(249,115,22,.15);
+  line-height: .8;
+  margin-bottom: 10px;
+}
+.review-stars { color: var(--fire); font-size: 14px; letter-spacing: 2px; margin-bottom: 14px; }
+.review-text { font-size: 14px; line-height: 1.7; color: var(--muted); margin-bottom: 20px; }
+.review-author { display: flex; align-items: center; gap: 12px; }
+.review-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--fire-deep), var(--fire));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 16px; font-weight: 800;
+  color: #fff;
+}
+.review-name { font-weight: 600; font-size: 14px; }
+.review-meta { font-size: 12px; color: rgba(255,255,255,.35); }
+
+/* ── CTA ── */
+.cta-section {
+  padding: 120px 5%;
+  background: var(--black);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-section::before {
+  content: "";
+  position: absolute;
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(249,115,22,.1), transparent 65%);
+  left: 50%; top: 50%;
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+}
+.cta-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 7vw, 96px);
+  font-weight: 900; text-transform: uppercase; line-height: .9;
+  position: relative; z-index: 1;
+  margin-bottom: 20px;
+}
+.cta-section h2 em { font-style: normal; color: var(--fire); display: block; }
+.cta-section p {
+  font-size: 16px; color: var(--muted);
+  max-width: 400px; margin: 0 auto 40px;
+  position: relative; z-index: 1;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--dark);
+  padding: 60px 5% 30px;
+  border-top: 1px solid rgba(249,115,22,.12);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 60px; margin-bottom: 50px;
+}
+@media(max-width:768px) { .footer-grid { grid-template-columns: 1fr; gap: 36px; } }
+
+.footer-brand p {
+  font-size: 14px; line-height: 1.7;
+  color: var(--muted); margin-top: 14px; max-width: 280px;
+}
+.footer h4 {
+  font-family: var(--font-display);
+  font-size: 13px; font-weight: 800;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--fire); margin-bottom: 18px;
+}
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-links a {
+  font-size: 14px; color: var(--muted);
+  text-decoration: none; transition: .2s;
+}
+.footer-links a:hover { color: #fff; }
+.footer-contact p { font-size: 14px; color: var(--muted); margin-bottom: 10px; display: flex; gap: 10px; align-items: flex-start; }
+.footer-contact svg { width: 16px; height: 16px; color: var(--fire); flex-shrink: 0; margin-top: 2px; }
+.footer-copy {
+  text-align: center; font-size: 12px;
+  color: rgba(255,255,255,.2);
+  padding-top: 28px;
+  border-top: 1px solid rgba(255,255,255,.04);
+}
+.social-card:hover {
+  border-color: rgba(249,115,22,.35) !important;
+  transform: translateY(-3px);
+  background: rgba(249,115,22,.06) !important;
+}
+
+/* ── WHATSAPP FLOAT ── */
+.wa-float {
+  position: fixed; bottom: 26px; right: 26px; z-index: 9000;
+  width: 60px; height: 60px; border-radius: 50%;
+  background: #25d366;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 24px rgba(37,211,102,.45);
+  text-decoration: none;
+  animation: wa-ring 2.5s infinite;
+  transition: .3s;
+}
+.wa-float:hover { transform: scale(1.1); }
+.wa-float svg { width: 30px; height: 30px; fill: #fff; }
+@keyframes wa-ring {
+  0%,100% { box-shadow: 0 4px 24px rgba(37,211,102,.4), 0 0 0 0 rgba(37,211,102,.45); }
+  50% { box-shadow: 0 4px 24px rgba(37,211,102,.4), 0 0 0 14px rgba(37,211,102,0); }
+}
+
+/* ── REVEAL ── */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity .75s ease, transform .75s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── MOBILE ── */
+@media(max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding-top: 100px; }
+  .hero::after { display: none; }
+  .hero-visual { display: none; }
+  nav { display: none; }
+  .header-cta { display: none; }
+  .menu-toggle { display: block; }
+}
+@media(max-width: 560px) {
+  .hero h1 { font-size: 58px; }
+  .hero-badges { gap: 20px; }
+  .btn-fire, .btn-ghost { width: 100%; text-align: center; justify-content: center; }
+  .hero-actions { flex-direction: column; }
+  .section { padding: 70px 5%; }
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-brand">LUBRI<span>FIC</span></div>
+  <div class="loader-tagline">Troca de Óleo · Rio Grande RS</div>
+  <div class="loader-track"><div class="loader-fill"></div></div>
+</div>
+
+<!-- WA FLOAT -->
+<a class="wa-float" href="https://wa.me/5553981609984" target="_blank" title="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- HEADER -->
+<header id="hdr">
+  <a href="#" class="logo">
+    <div class="logo-icon"></div>
+    <div class="logo-text-wrap">LUBRI<span>FIC</span></div>
+  </a>
+  <nav>
+    <a href="#servicos">Serviços</a>
+    <a href="#diferenciais">Por que nós</a>
+    <a href="#unidades">Unidades</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <a href="https://wa.me/5553981609984" class="header-cta">Agendar Agora</a>
+  <div class="menu-toggle" id="menuBtn">☰</div>
+</header>
+
+<div class="mob-overlay" id="overlay"></div>
+<div class="mobile-menu" id="menu">
+  <a href="#servicos" onclick="closeMenu()">Serviços</a>
+  <a href="#diferenciais" onclick="closeMenu()">Diferenciais</a>
+  <a href="#unidades" onclick="closeMenu()">Unidades</a>
+  <a href="#contato" onclick="closeMenu()">Contato</a>
+  <a href="https://wa.me/5553981609984" target="_blank" style="color:var(--fire);margin-top:16px;">WhatsApp ↗</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Rio Grande · RS · Desde 2009</div>
+    <h1>
+      <span class="outline">Troca de</span>
+      <em>Óleo</em>
+      Que Você<br>Pode Confiar
+    </h1>
+    <p class="hero-sub">Especialistas em troca de óleo e filtros automotivos. Duas unidades, atendimento rápido e troca informatizada para todos os veículos.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5553981609984" class="btn-fire">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Agendar pelo WhatsApp
+      </a>
+      <a href="#servicos" class="btn-ghost">Ver Serviços</a>
+    </div>
+    <div class="hero-badges">
+      <div class="badge-item">
+        <div class="badge-num" data-count="16"><span>+</span>0</div>
+        <div class="badge-label">Anos de mercado</div>
+      </div>
+      <div class="badge-item">
+        <div class="badge-num" data-count="2">0</div>
+        <div class="badge-label">Unidades em RG</div>
+      </div>
+      <div class="badge-item">
+        <div class="badge-num" data-count="100"><span>%</span>0</div>
+        <div class="badge-label">Garantia no serviço</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- visual -->
+  <div class="hero-visual">
+    <div class="engine-graphic">
+      <div class="engine-circle ec1"></div>
+      <div class="engine-circle ec2"></div>
+      <div class="engine-circle ec3"></div>
+      <div class="engine-center">TROCA<br>DE<br>ÓLEO</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>Troca de Óleo</span><span class="ticker-sep">///</span>
+    <span>Filtros Automotivos</span><span class="ticker-sep">///</span>
+    <span>Sistema de Arrefecimento</span><span class="ticker-sep">///</span>
+    <span>Troca Informatizada</span><span class="ticker-sep">///</span>
+    <span>Fluido de Freio</span><span class="ticker-sep">///</span>
+    <span>Veículos Pesados</span><span class="ticker-sep">///</span>
+    <span>Rio Grande RS</span><span class="ticker-sep">///</span>
+    <span>Troca de Óleo</span><span class="ticker-sep">///</span>
+    <span>Filtros Automotivos</span><span class="ticker-sep">///</span>
+    <span>Sistema de Arrefecimento</span><span class="ticker-sep">///</span>
+    <span>Troca Informatizada</span><span class="ticker-sep">///</span>
+    <span>Fluido de Freio</span><span class="ticker-sep">///</span>
+    <span>Veículos Pesados</span><span class="ticker-sep">///</span>
+    <span>Rio Grande RS</span><span class="ticker-sep">///</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section services-bg" id="servicos">
+  <div class="reveal">
+    <div class="section-eyebrow">O que fazemos</div>
+    <div class="section-title">NOSSOS<br><em>SERVIÇOS</em></div>
+  </div>
+  <div class="services-grid">
+
+    <div class="svc-card reveal">
+      <div class="svc-num">01</div>
+      <svg class="svc-icon" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="16" stroke="#f97316" stroke-width="1.5"/>
+        <circle cx="24" cy="24" r="8" stroke="#f97316" stroke-width="1.5"/>
+        <path d="M24 8V4M24 44v-4M8 24H4M44 24h-4" stroke="#f97316" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="24" cy="24" r="3" fill="#f97316"/>
+      </svg>
+      <h3>Troca de Óleo</h3>
+      <p>Para carros, motos e veículos pesados. Óleo correto para cada motor com as melhores marcas do mercado.</p>
+      <span class="svc-tag">Mais pedido</span>
+    </div>
+
+    <div class="svc-card reveal">
+      <div class="svc-num">02</div>
+      <svg class="svc-icon" viewBox="0 0 48 48" fill="none">
+        <rect x="10" y="8" width="28" height="32" rx="4" stroke="#f97316" stroke-width="1.5"/>
+        <path d="M18 18h12M18 24h12M18 30h8" stroke="#f97316" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="14" cy="18" r="2" fill="#f97316"/>
+        <circle cx="14" cy="24" r="2" fill="#fbbf24"/>
+        <circle cx="14" cy="30" r="2" fill="#4ade80"/>
+      </svg>
+      <h3>Troca Informatizada</h3>
+      <p>Sistema digital que identifica o óleo ideal para cada veículo, garantindo o produto certo na quantidade exata.</p>
+      <span class="svc-tag">Tecnologia</span>
+    </div>
+
+    <div class="svc-card reveal">
+      <div class="svc-num">03</div>
+      <svg class="svc-icon" viewBox="0 0 48 48" fill="none">
+        <path d="M10 28a14 14 0 0 1 28 0" stroke="#f97316" stroke-width="1.5"/>
+        <path d="M10 28v6h4v-6M34 28v6h4v-6" stroke="#f97316" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M24 14v8M20 16l4-4 4 4" stroke="#f97316" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h3>Limpeza do Arrefecimento</h3>
+      <p>Evita superaquecimento e prolonga a vida útil do motor. Troca completa do líquido de arrefecimento.</p>
+      <span class="svc-tag">Preventivo</span>
+    </div>
+
+    <div class="svc-card reveal">
+      <div class="svc-num">04</div>
+      <svg class="svc-icon" viewBox="0 0 48 48" fill="none">
+        <rect x="12" y="14" width="24" height="20" rx="3" stroke="#f97316" stroke-width="1.5"/>
+        <path d="M12 22h24" stroke="#f97316" stroke-width="1" opacity=".4"/>
+        <circle cx="18" cy="18" r="2" fill="#f97316"/>
+        <circle cx="30" cy="18" r="2" fill="#f97316"/>
+        <path d="M18 28h12" stroke="#f97316" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <h3>Troca de Filtros</h3>
+      <p>Filtro de óleo, ar, combustível e cabine. Trocas individuais ou em combo com o pacote completo.</p>
+      <span class="svc-tag">Completo</span>
+    </div>
+
+    <div class="svc-card reveal">
+      <div class="svc-num">05</div>
+      <svg class="svc-icon" viewBox="0 0 48 48" fill="none">
+        <circle cx="16" cy="32" r="8" stroke="#f97316" stroke-width="1.5"/>
+        <circle cx="32" cy="32" r="8" stroke="#f97316" stroke-width="1.5"/>
+        <path d="M8 24V16a4 4 0 0 1 4-4h14l6 8" stroke="#f97316" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="16" cy="32" r="3" fill="#f97316"/>
+        <circle cx="32" cy="32" r="3" fill="#f97316"/>
+      </svg>
+      <h3>Veículos Pesados</h3>
+      <p>Atendimento especializado para caminhões, ônibus e maquinário. Serviço completo na unidade Av. Vargas.</p>
+      <span class="svc-tag">Especializado</span>
+    </div>
+
+    <div class="svc-card reveal">
+      <div class="svc-num">06</div>
+      <svg class="svc-icon" viewBox="0 0 48 48" fill="none">
+        <path d="M24 8l4 8h9l-7 6 3 9-9-6-9 6 3-9-7-6h9z" stroke="#f97316" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M24 20v8M20 24h8" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <h3>Fluido de Freio</h3>
+      <p>Troca do fluido de freio com produtos certificados. Serviço essencial para segurança em qualquer estrada.</p>
+      <span class="svc-tag">Segurança</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section" id="diferenciais">
+  <div class="why-grid">
+    <div>
+      <div class="reveal">
+        <div class="section-eyebrow">Nossos diferenciais</div>
+        <div class="section-title">POR QUE<br><em>ESCOLHER</em><br>A LUBRIFIC?</div>
+      </div>
+      <div class="why-list">
+        <div class="why-item reveal">
+          <div class="why-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <div>
+            <h4>Troca Informatizada</h4>
+            <p>Sistema digital identifica o óleo ideal para cada veículo. Sem erro, sem desperdício.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div>
+            <h4>Atendimento Rápido</h4>
+            <p>Sem fila, sem espera. Troca de óleo em poucos minutos para você voltar logo à estrada.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div>
+            <h4>Duas Unidades</h4>
+            <p>Centro e Av. Vargas. Atende tanto carros de passeio quanto caminhões e ônibus.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <h4>16 Anos de Experiência</h4>
+            <p>Desde 2009 cuidando dos motores de Rio Grande. Tradição e confiança que falam por si.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual reveal">
+      <div class="stat-big" data-count="16"><span>+</span>0<br></div>
+      <p class="stat-desc">anos servindo os motoristas de Rio Grande com qualidade e honestidade.</p>
+      <div class="why-divider"></div>
+      <div style="display:flex;gap:32px;flex-wrap:wrap;">
+        <div>
+          <div style="font-family:var(--font-display);font-size:48px;font-weight:900;color:#fff;line-height:1;">2</div>
+          <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px;">Unidades</div>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:48px;font-weight:900;color:var(--fire);line-height:1;">∞</div>
+          <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px;">Confiança</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFORMATIZED HIGHLIGHT -->
+<div class="info-section">
+  <div class="info-visual reveal">
+    <div class="info-screen-header">
+      <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+      <span class="info-screen-title">Sistema Lubrific — Diagnóstico do Veículo</span>
+    </div>
+    <div class="info-row"><span class="info-row-label">Veículo</span><span class="info-row-val">Volkswagen Virtus 1.0 TSI</span></div>
+    <div class="info-row"><span class="info-row-label">Óleo recomendado</span><span class="info-row-val fire">5W-30 Sintético</span></div>
+    <div class="info-row"><span class="info-row-label">Quantidade</span><span class="info-row-val">3,5 litros</span></div>
+    <div class="info-row"><span class="info-row-label">Filtro de óleo</span><span class="info-row-val ok">✓ Incluído</span></div>
+    <div class="info-row"><span class="info-row-label">Última troca</span><span class="info-row-val">12.430 km</span></div>
+    <div class="info-row"><span class="info-row-label">Próxima troca</span><span class="info-row-val fire">22.430 km</span></div>
+    <div class="info-progress">
+      <div class="info-prog-label"><span>Vida útil do óleo</span><span>72%</span></div>
+      <div class="info-prog-track"><div class="info-prog-fill" style="width:72%"></div></div>
+      <div class="info-prog-label"><span>Filtro de ar</span><span>45%</span></div>
+      <div class="info-prog-track"><div class="info-prog-fill" style="width:45%"></div></div>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <div class="section-eyebrow">Tecnologia</div>
+    <div class="section-title" style="margin-bottom:24px;">TROCA<br><em>INFORMATIZADA</em></div>
+    <p style="font-size:15px;line-height:1.8;color:var(--muted);margin-bottom:32px;">Nosso sistema digital consulta as especificações do fabricante e identifica exatamente qual óleo, qual viscosidade e qual quantidade seu veículo precisa. Sem achismo, sem erro.</p>
+    <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:36px;">
+      <li style="display:flex;gap:12px;align-items:center;font-size:14px;color:rgba(255,255,255,.7);">
+        <span style="color:var(--fire);font-size:18px;">✓</span> Compatível com todos os modelos e anos
+      </li>
+      <li style="display:flex;gap:12px;align-items:center;font-size:14px;color:rgba(255,255,255,.7);">
+        <span style="color:var(--fire);font-size:18px;">✓</span> Histórico de manutenção registrado
+      </li>
+      <li style="display:flex;gap:12px;align-items:center;font-size:14px;color:rgba(255,255,255,.7);">
+        <span style="color:var(--fire);font-size:18px;">✓</span> Alertas para próxima troca
+      </li>
+      <li style="display:flex;gap:12px;align-items:center;font-size:14px;color:rgba(255,255,255,.7);">
+        <span style="color:var(--fire);font-size:18px;">✓</span> Garantia da procedência do produto
+      </li>
+    </ul>
+    <a href="https://wa.me/5553981609984" class="btn-fire">Agendar Troca Informatizada</a>
+  </div>
+</div>
+
+<!-- UNITS -->
+<section class="section units-bg" id="unidades">
+  <div class="reveal">
+    <div class="section-eyebrow">Onde estamos</div>
+    <div class="section-title">NOSSAS<br><em>UNIDADES</em></div>
+  </div>
+  <div class="units-grid">
+
+    <div class="unit-card reveal">
+      <div class="unit-head">
+        <div class="unit-badge">1</div>
+        <div>
+          <h3>Unidade Centro</h3>
+          <p>Matriz — desde 2009</p>
+        </div>
+      </div>
+      <div class="unit-body">
+        <div class="unit-info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <p><strong>Endereço</strong>Rua Benjamin Constant, 417 — Loja 02<br>Centro, Rio Grande - RS</p>
+        </div>
+        <div class="unit-info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <p><strong>Horário</strong>Seg–Sex: 08:30 às 19:30<br>Sábado: 08:30 às 13:00</p>
+        </div>
+        <div class="unit-info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>
+          <p><strong>WhatsApp</strong>(53) 98160-9984</p>
+        </div>
+      </div>
+      <div class="unit-actions">
+        <a href="https://wa.me/5553981609984" class="unit-btn primary" target="_blank">WhatsApp</a>
+        <a href="https://maps.google.com/?q=Rua+Benjamin+Constant+417+Rio+Grande+RS" class="unit-btn secondary" target="_blank">Ver no Mapa</a>
+      </div>
+    </div>
+
+    <div class="unit-card reveal">
+      <div class="unit-head">
+        <div class="unit-badge">2</div>
+        <div>
+          <h3>Unidade Av. Vargas</h3>
+          <p>Filial — Vila Junção</p>
+        </div>
+      </div>
+      <div class="unit-body">
+        <div class="unit-info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <p><strong>Endereço</strong>Av. Presidente Vargas, 715<br>Vila Junção, Rio Grande - RS</p>
+        </div>
+        <div class="unit-info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <p><strong>Horário</strong>Seg–Sex: 08:30 às 19:30<br>Sábado: 08:30 às 13:00</p>
+        </div>
+        <div class="unit-info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+          <p><strong>Especialidade extra</strong>Veículos pesados, caminhões e ônibus</p>
+        </div>
+      </div>
+      <div class="unit-actions">
+        <a href="https://wa.me/5553981609984" class="unit-btn primary" target="_blank">WhatsApp</a>
+        <a href="https://maps.google.com/?q=Av+Presidente+Vargas+715+Rio+Grande+RS" class="unit-btn secondary" target="_blank">Ver no Mapa</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section testimonials-bg">
+  <div class="reveal">
+    <div class="section-eyebrow">Depoimentos</div>
+    <div class="section-title">O QUE DIZEM<br><em>NOSSOS CLIENTES</em></div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review reveal">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Atendimento super rápido e preço justo. Fiz a troca informatizada e eles mostraram exatamente qual óleo era certo pro meu carro. Recomendo demais!</p>
+      <div class="review-author">
+        <div class="review-avatar">MF</div>
+        <div><div class="review-name">Marcos Fernandes</div><div class="review-meta">Unidade Centro · há 1 mês</div></div>
+      </div>
+    </div>
+    <div class="review reveal">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Levei minha caminhonete na Av. Vargas, fui muito bem atendida. Serviço completo, trocaram óleo, filtro de ar e de combustível. Saí com o carro novo!</p>
+      <div class="review-author">
+        <div class="review-avatar">CL</div>
+        <div><div class="review-name">Carla Lima</div><div class="review-meta">Unidade Av. Vargas · há 2 semanas</div></div>
+      </div>
+    </div>
+    <div class="review reveal">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Venho aqui há anos com meu caminhão. Atendimento sempre profissional, eles conhecem o que fazem e nunca me empurraram serviço desnecessário.</p>
+      <div class="review-author">
+        <div class="review-avatar">JR</div>
+        <div><div class="review-name">João Roberto</div><div class="review-meta">Unidade Av. Vargas · há 3 semanas</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section reveal" id="contato">
+  <h2>SEU MOTOR<br><em>AGRADECE</em></h2>
+  <p>Agende sua troca agora pelo WhatsApp. Atendimento rápido nas duas unidades em Rio Grande.</p>
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;">
+    <a href="https://wa.me/5553981609984" class="btn-fire" target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Agendar Agora — Grátis
+    </a>
+    <a href="#unidades" class="btn-ghost">Ver as Unidades</a>
+  </div>
+</section>
+
+<!-- SOCIAL SECTION -->
+<section style="padding:80px 5%;background:var(--surface);text-align:center;" id="redes">
+  <div class="reveal">
+    <div class="section-eyebrow" style="justify-content:center;">Nos acompanhe</div>
+    <div class="section-title" style="margin-bottom:12px;">SIGA A<br><em>LUBRIFIC</em></div>
+    <p style="font-size:15px;color:var(--muted);max-width:420px;margin:0 auto 48px;">Dicas de manutenção, promoções e novidades — siga nosso Instagram e Facebook e fique por dentro.</p>
+  </div>
+
+  <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;" class="reveal">
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/lubrificlubrificantesrg/" target="_blank"
+       style="display:flex;align-items:center;gap:14px;padding:18px 28px;background:var(--dark);border:1px solid rgba(255,255,255,.07);border-radius:6px;text-decoration:none;min-width:240px;transition:.3s;position:relative;overflow:hidden;"
+       class="social-card">
+      <div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </div>
+      <div style="text-align:left;">
+        <div style="font-family:var(--font-display);font-size:17px;font-weight:800;letter-spacing:1px;color:#fff;">Instagram</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px;">@lubrificlubrificantesrg</div>
+      </div>
+      <div style="margin-left:auto;color:var(--muted);font-size:18px;">↗</div>
+    </a>
+
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/lubrificlubrificantesrg/" target="_blank"
+       style="display:flex;align-items:center;gap:14px;padding:18px 28px;background:var(--dark);border:1px solid rgba(255,255,255,.07);border-radius:6px;text-decoration:none;min-width:240px;transition:.3s;"
+       class="social-card">
+      <div style="width:44px;height:44px;border-radius:10px;background:#1877f2;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </div>
+      <div style="text-align:left;">
+        <div style="font-family:var(--font-display);font-size:17px;font-weight:800;letter-spacing:1px;color:#fff;">Facebook</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px;">Lubrific Lubrificantes</div>
+      </div>
+      <div style="margin-left:auto;color:var(--muted);font-size:18px;">↗</div>
+    </a>
+
+  </div>
+
+  <!-- WhatsApp por unidade -->
+  <div style="margin-top:32px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;" class="reveal">
+    <a href="https://wa.me/5553981609984" target="_blank"
+       style="display:flex;align-items:center;gap:14px;padding:16px 24px;background:rgba(37,211,102,.08);border:1px solid rgba(37,211,102,.25);border-radius:6px;text-decoration:none;min-width:240px;transition:.3s;"
+       class="social-card">
+      <div style="width:40px;height:40px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </div>
+      <div style="text-align:left;">
+        <div style="font-family:var(--font-display);font-size:16px;font-weight:800;letter-spacing:1px;color:#fff;">WhatsApp — Centro</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.45);margin-top:2px;">R. Benjamin Constant, 417</div>
+      </div>
+    </a>
+
+    <a href="https://wa.me/5553981609984" target="_blank"
+       style="display:flex;align-items:center;gap:14px;padding:16px 24px;background:rgba(37,211,102,.08);border:1px solid rgba(37,211,102,.25);border-radius:6px;text-decoration:none;min-width:240px;transition:.3s;"
+       class="social-card">
+      <div style="width:40px;height:40px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </div>
+      <div style="text-align:left;">
+        <div style="font-family:var(--font-display);font-size:16px;font-weight:800;letter-spacing:1px;color:#fff;">WhatsApp — Av. Vargas</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.45);margin-top:2px;">Av. Presidente Vargas, 715</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <div class="logo-icon"></div>
+        <div class="logo-text-wrap">LUBRI<span>FIC</span></div>
+      </a>
+      <p>Especialistas em troca de óleo e filtros automotivos em Rio Grande - RS. Duas unidades para melhor te atender desde 2009.</p>
+      <!-- Ícones sociais no footer -->
+      <div style="display:flex;gap:12px;margin-top:20px;">
+        <a href="https://www.instagram.com/lubrificlubrificantesrg/" target="_blank"
+           style="width:38px;height:38px;border-radius:8px;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);display:flex;align-items:center;justify-content:center;transition:.3s;text-decoration:none;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/lubrificlubrificantesrg/" target="_blank"
+           style="width:38px;height:38px;border-radius:8px;background:#1877f2;display:flex;align-items:center;justify-content:center;transition:.3s;text-decoration:none;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="https://wa.me/5553981609984" target="_blank"
+           style="width:38px;height:38px;border-radius:8px;background:#25d366;display:flex;align-items:center;justify-content:center;transition:.3s;text-decoration:none;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <h4>Serviços</h4>
+      <div class="footer-links">
+        <a href="#servicos">Troca de Óleo</a>
+        <a href="#servicos">Troca Informatizada</a>
+        <a href="#servicos">Filtros Automotivos</a>
+        <a href="#servicos">Sistema de Arrefecimento</a>
+        <a href="#servicos">Fluido de Freio</a>
+        <a href="#servicos">Veículos Pesados</a>
+      </div>
+    </div>
+    <div class="footer-contact" id="contato-footer">
+      <h4>Contato & Unidades</h4>
+      <p style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--fire);margin-bottom:6px;display:block;">Centro</p>
+      <p>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        R. Benjamin Constant, 417 — Loja 02
+      </p>
+      <p>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <a href="https://wa.me/5553981609984" target="_blank" style="color:inherit;text-decoration:none;">(53) 98160-9984</a>
+      </p>
+      <p style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--fire);margin:14px 0 6px;display:block;">Av. Vargas</p>
+      <p>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Av. Pres. Vargas, 715 — Vila Junção
+      </p>
+      <p>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <a href="https://wa.me/5553981609984" target="_blank" style="color:inherit;text-decoration:none;">(53) 98160-9984</a>
+      </p>
+      <p style="margin-top:14px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        lubrificatendimento@gmail.com
+      </p>
+    </div>
+  </div>
+  <p class="footer-copy">© 2026 Lubrific Comércio de Lubrificantes · Rio Grande - RS · Todos os direitos reservados</p>
+</footer>
+
+<script>
+// LOADER
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('hide'), 2100);
+});
+
+// CURSOR
+const cur = document.getElementById('cur');
+const ring = document.getElementById('cur-ring');
+let mx=0, my=0, rx=0, ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cur.style.left=mx+'px'; cur.style.top=my+'px'; });
+function lerpCursor(){ rx+=(mx-rx)*.1; ry+=(my-ry)*.1; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(lerpCursor); }
+lerpCursor();
+document.querySelectorAll('a,button,.svc-card,.unit-card,.review').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ cur.style.width='18px'; cur.style.height='18px'; ring.style.width='48px'; ring.style.height='48px'; });
+  el.addEventListener('mouseleave',()=>{ cur.style.width='10px'; cur.style.height='10px'; ring.style.width='32px'; ring.style.height='32px'; });
+});
+
+// HEADER
+window.addEventListener('scroll',()=>{ document.getElementById('hdr').classList.toggle('scrolled', window.scrollY > 60); });
+
+// MOBILE MENU
+const menuBtn = document.getElementById('menuBtn');
+const menu = document.getElementById('menu');
+const overlay = document.getElementById('overlay');
+menuBtn.addEventListener('click', e=>{ menu.classList.toggle('open'); overlay.classList.toggle('open'); e.stopPropagation(); });
+overlay.addEventListener('click', closeMenu);
+function closeMenu(){ menu.classList.remove('open'); overlay.classList.remove('open'); }
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// COUNTER ANIMATION
+const counters = document.querySelectorAll('[data-count]');
+const countObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting) return;
+    const el = e.target;
+    const target = +el.dataset.count;
+    const suffix = el.querySelector('span') ? el.querySelector('span').textContent : '';
+    let val = 0;
+    const dur = 1800;
+    const steps = Math.ceil(target / (dur/16));
+    const t = setInterval(()=>{
+      val = Math.min(val+steps, target);
+      if(suffix === '+') el.innerHTML = `<span>+</span>${val}`;
+      else if(suffix === '%') el.innerHTML = `<span>%</span>${val}`;
+      else el.textContent = val;
+      if(val >= target) clearInterval(t);
+    }, 16);
+    countObs.unobserve(el);
+  });
+}, { threshold: .5 });
+counters.forEach(c => countObs.observe(c));
+
+// ORBIT DOTS
+const graphic = document.querySelector('.engine-graphic');
+if(graphic){
+  [0, 72, 144, 216, 288].forEach((deg,i)=>{
+    const dot = document.createElement('div');
+    dot.className = 'orbit-dot';
+    const rad = deg * Math.PI / 180;
+    const r = 190;
+    dot.style.cssText = `left:calc(50% + ${Math.cos(rad)*r}px);top:calc(50% + ${Math.sin(rad)*r}px);`;
+    graphic.appendChild(dot);
+  });
+}
+</script>
+</body>
+</html>
